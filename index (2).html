@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Yosh Kitobxon</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700&display=swap">
+<style>
+/* Layout: telefon uchun bitta ustun; javon (bo'limlar) -> o'qish -> tanlov -> g'oliblar; pastda menyu */
+:root{--bg:#f3f7f6;--card:#fff;--fg:#14312f;--muted:#527170;--line:#d5e3e0;--brand:#0f5c57;--on-brand:#fff;--sun:#f4b52e;--on-sun:#2b1e00;--coral:#c8503c;--sky:#2f6da8;
+--head:"Literata",Georgia,serif;--body:"Nunito Sans",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1b1a;--card:#142725;--fg:#e8f2ef;--muted:#9dbab6;--line:#284341;--brand:#6fcabd;--on-brand:#06201d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1b1a;--card:#142725;--fg:#e8f2ef;--muted:#9dbab6;--line:#284341;--brand:#6fcabd;--on-brand:#06201d;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--body)}
+.wrap{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 100px}
+h1,h2,h3{font-family:var(--head);line-height:1.2;margin:0;text-wrap:balance}
+p{margin:0}
+header small{display:block;color:var(--muted)}
+header b{font:800 20px var(--head);color:var(--brand)}
+.hero{margin-top:22px}
+.hero h1{font-size:34px;font-weight:800}
+.hero p{margin-top:10px;color:var(--muted)}
+.shelf{display:flex;align-items:flex-end;gap:8px;margin-top:22px;padding:0 6px;border-bottom:10px solid var(--brand);border-radius:3px}
+.spine{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);text-decoration:none;font:600 15px var(--head);border-radius:0 0 7px 7px;height:132px;color:#fff;background:#0f5c57;box-shadow:inset 0 -10px 0 #ffffff33,inset 0 10px 0 #ffffff33}
+.s2{height:150px;background:var(--coral)}.s3{height:122px;background:#2f6da8}.s4{height:144px;background:#6b4c8a}
+.s5{height:170px;background:var(--sun);color:var(--on-sun)}
+.spine:active{margin-bottom:6px}
+.hint{margin-top:8px;font-size:13px;color:var(--muted);text-align:center}
+section{margin-top:38px;scroll-margin-top:16px}
+h2{font-size:23px;margin-bottom:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.tile svg{width:38px;height:38px;fill:none;stroke:var(--brand);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tile h3{font-size:17px}
+.tile p{font-size:14px;color:var(--muted)}
+.tag{margin-top:auto;align-self:flex-start;font-size:12px;font-weight:700;background:var(--sun);color:var(--on-sun);padding:3px 9px;border-radius:20px}
+ol{list-style:none;margin:0;padding:0;counter-reset:q}
+ol li{counter-increment:q;display:flex;gap:12px;padding-bottom:16px}
+ol li::before{content:counter(q);flex:none;width:32px;height:32px;border-radius:50%;background:var(--brand);color:var(--on-brand);display:grid;place-items:center;font-weight:700}
+ol span{display:block;font-size:14px;color:var(--muted)}
+.note{border:2px dashed var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.tabs button{min-width:0;min-height:46px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;font:700 13px var(--body);padding:4px 0;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.board{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 18px;text-align:center}
+.board p{color:var(--muted);font-size:14px;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips button,.btn{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:700 14px var(--body);cursor:pointer}
+.chips button[aria-pressed="true"],.btn{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.book{display:flex;gap:12px;align-items:center;margin-top:10px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.book div{flex:1;min-width:0}.book b{display:block}.book small{color:var(--muted)}
+.empty{margin-top:12px;color:var(--muted)}
+dialog{width:100%;max-width:560px;height:100%;max-height:100%;margin:auto;border:0;padding:0;background:var(--bg);color:var(--fg)}
+.bar{position:sticky;top:0;display:flex;gap:6px;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+.bar .btn:first-child{margin-right:auto}
+article{padding:20px 18px 60px}article p{margin-top:14px}
+audio{width:100%;margin-top:18px}
+.win{padding:10px 0;border-top:1px solid var(--line);text-align:left;overflow-wrap:anywhere}.win:first-child{border-top:0}
+.acts{display:flex;flex-direction:column;gap:6px}a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.book{overflow-wrap:anywhere}
+footer{margin-top:34px;font-size:13px;color:var(--muted);text-align:center}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+nav div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav a{text-align:center;padding:16px 2px;color:var(--fg);text-decoration:none;font-weight:700;font-size:13px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+</style>
+
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+<main class="wrap" id="bosh">
+<header><b>Yosh Kitobxon</b><small>Yangiqo‘rg‘on tumani 3-maktab</small></header>
+
+<div class="hero">
+  <h1>Kitob oching, o‘qing va tinglang</h1>
+  <p>Ro‘yxatdan o‘tish shart emas. Ism ham so‘ralmaydi.</p>
+  <div class="shelf" aria-label="Tanlovlar javoni">
+    <a class="spine" href="#goliblar" data-t="0">1-chorak</a>
+    <a class="spine s2" href="#goliblar" data-t="1">2-chorak</a>
+    <a class="spine s3" href="#goliblar" data-t="2">3-chorak</a>
+    <a class="spine s4" href="#goliblar" data-t="3">4-chorak</a>
+    <a class="spine s5" href="#goliblar" data-t="4">Yillik</a>
+  </div>
+  <p class="hint">Kitobni bosing va shu tanlov g‘oliblarini ko‘ring</p>
+</div>
+
+<section id="kutubxona">
+  <h2>Tavsiya etilgan kitoblar</h2>
+  <div class="chips" id="grades" role="group" aria-label="Sinf"></div>
+  <div class="chips" id="kinds" role="group" aria-label="Kitob turi"></div>
+  <div id="list" aria-live="polite"></div>
+</section>
+
+<section id="tanlov">
+  <h2>Tanlovda qanday qatnashaman?</h2>
+  <ol>
+    <li><div><b>Kitoblarni o‘qing yoki tinglang</b><span>Tavsiya etilgan ro‘yxatdan tanlang.</span></div></li>
+    <li><div><b>Maslahatchi yoki hakamlarga ayting</b><span>Maktabda ularga o‘zingiz murojaat qiling.</span></div></li>
+    <li><div><b>Maktabda jonli qatnashing</b><span>Tanlov hakamlar oldida o‘tadi.</span></div></li>
+  </ol>
+  <p class="note">Qatnashish ixtiyoriy. Tanlovga kirmasangiz ham barcha kitoblar siz uchun ochiq.</p>
+</section>
+
+<section id="goliblar">
+  <h2>G‘oliblar</h2>
+  <div class="tabs" role="group" aria-label="Tanlovni tanlang">
+    <button type="button" aria-pressed="true">1-chorak</button><button type="button" aria-pressed="false">2-chorak</button><button type="button" aria-pressed="false">3-chorak</button><button type="button" aria-pressed="false">4-chorak</button><button type="button" aria-pressed="false">Yillik</button>
+  </div>
+  <div class="board" aria-live="polite">
+    <p id="year"></p>
+    <h3 id="bt">1-chorak tanlovi</h3>
+    <div id="res"><p>Natijalar yuklanmoqda…</p></div>
+  </div>
+</section>
+
+<footer>1–11-sinf o‘quvchilari uchun</footer>
+</main>
+
+<nav aria-label="Asosiy menyu"><div>
+  <a href="#bosh">Bosh sahifa</a><a href="#kutubxona">Kitoblar</a><a href="#tanlov">Tanlov</a><a href="#goliblar">G‘oliblar</a>
+</div></nav>
+
+<dialog id="view" aria-labelledby="vt">
+  <div class="bar"><button class="btn" id="close" type="button">Orqaga</button></div>
+  <article><h2 id="vt"></h2><div id="vb"></div></article>
+</dialog>
+
+<script>
+const tabs=[...document.querySelectorAll('.tabs button')],title=document.getElementById('bt');
+let current=0,winners=null,failed=false;
+const codes=['1','2','3','4','yillik'];
+function results(){
+ const res=document.getElementById('res'),p=t=>{const e=document.createElement('p');e.textContent=t;return e};
+ if(failed){const b=document.createElement('button');b.type='button';b.className='btn';b.textContent='Qayta urinish';b.onclick=loadWinners;return res.replaceChildren(p('Natijalar yuklanmadi. Internetni tekshiring.'),b)}
+ if(!winners)return res.replaceChildren(p('Natijalar yuklanmoqda…'));
+ const year=winners.map(w=>w.school_year).sort().pop();
+ document.getElementById('year').textContent=year?year+' o‘quv yili':'';
+ const list=winners.filter(w=>w.school_year===year&&w.contest===codes[current]).sort((a,b)=>a.place-b.place||b.score-a.score);
+ if(!list.length)return res.replaceChildren(p('Natijalar hali e’lon qilinmagan.'));
+ res.replaceChildren(...list.map(w=>{const d=document.createElement('div');d.className='win';const n=document.createElement('b');n.textContent=w.place+'-o‘rin: '+w.full_name;d.append(n,p(w.class_name+' sinf, '+w.score+' ball'));return d}));
+}
+async function loadWinners(){
+ failed=false;winners=null;results();
+ try{const r=await fetch('https://qmeosttlxzqiwhgvdfcl.supabase.co/rest/v1/winners?select=school_year,contest,full_name,class_name,place,score',{headers:{apikey:'sb_publishable_LEIPuA60npXhdMEuttuEYA_1rlJRVsQ'},cache:'no-store'});
+  if(!r.ok)throw 0;winners=await r.json()}catch(e){failed=true}
+ results();
+}
+function pick(i){current=i;tabs.forEach((b,n)=>b.setAttribute('aria-pressed',n===i));title.textContent=(i===4?'Yillik':tabs[i].textContent)+' tanlovi';results();}
+tabs.forEach((b,i)=>b.onclick=()=>pick(i));
+document.querySelectorAll('.spine').forEach(a=>a.onclick=e=>{e.preventDefault();pick(+a.dataset.t);document.getElementById('goliblar').scrollIntoView();});
+const BASE='https://qmeosttlxzqiwhgvdfcl.supabase.co',APIKEY='sb_publishable_LEIPuA60npXhdMEuttuEYA_1rlJRVsQ';
+const $=id=>document.getElementById(id);
+let grade='1-4',kind='all',books=null,bad=false;
+function chips(el,items,cur,set){el.replaceChildren(...items.map(([v,l])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.setAttribute('aria-pressed',v===cur);b.onclick=()=>{set(v);draw()};return b}))}
+const el=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text||'';if(cls)e.className=cls;return e};
+const fileUrl=p=>BASE+'/storage/v1/object/public/books/'+p.split('/').map(encodeURIComponent).join('/');
+function draw(){
+ chips($('grades'),[['1-4','1–4-sinf'],['5-9','5–9-sinf'],['10-11','10–11-sinf']],grade,v=>grade=v);
+ chips($('kinds'),[['all','Hammasi'],['pdf','Elektron'],['audio','Audio']],kind,v=>kind=v);
+ if(bad){const b=el('button','Qayta urinish','btn');b.type='button';b.onclick=loadBooks;return $('list').replaceChildren(el('p','Kitoblar yuklanmadi. Internetni tekshiring.','empty'),b)}
+ if(!books)return $('list').replaceChildren(el('p','Kitoblar yuklanmoqda…','empty'));
+ const shown=books.filter(b=>b.grade===grade&&b.book_files.some(f=>kind==='all'||f.kind===kind));
+ if(!shown.length)return $('list').replaceChildren(el('p','Bu bo‘limga kitob hali qo‘shilmagan.','empty'));
+ $('list').replaceChildren(...shown.map(b=>{
+  const d=el('div','','book'),info=el('div'),act=el('span','','acts');info.append(el('b',b.title),el('small',b.author));
+  const pdf=b.book_files.find(f=>f.kind==='pdf'),au=b.book_files.filter(f=>f.kind==='audio');
+  if(pdf&&kind!=='audio'){const a=el('a','O‘qish','btn');a.href=fileUrl(pdf.path);a.target='_blank';a.rel='noopener';act.append(a)}
+  if(au.length&&kind!=='pdf'){const t=el('button','Tinglash','btn');t.type='button';t.onclick=()=>show(b,au);act.append(t)}
+  d.append(info,act);return d}));
+}
+function show(b,au){
+ $('vt').textContent=b.title;
+ const list=[...au].sort((x,y)=>x.label.localeCompare(y.label,undefined,{numeric:true}));
+ $('vb').replaceChildren(...list.map(f=>{const w=el('div'),a=el('audio');a.controls=true;a.preload='none';a.src=fileUrl(f.path);a.onplay=()=>document.querySelectorAll('audio').forEach(o=>o!==a&&o.pause());w.append(el('p',f.label),a);return w}));
+ $('view').showModal();
+}
+async function loadBooks(){
+ bad=false;books=null;draw();
+ try{const r=await fetch(BASE+'/rest/v1/books?select=title,author,grade,book_files(kind,label,path)&order=title',{headers:{apikey:APIKEY},cache:'no-store'});if(!r.ok)throw 0;books=await r.json()}catch(e){bad=true}
+ draw();
+}
+$('close').onclick=()=>$('view').close();
+$('view').onclose=()=>$('vb').replaceChildren();
+loadBooks();
+loadWinners();
+</script>
+
+</body>
+</html>
